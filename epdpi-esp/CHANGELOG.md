@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Allows `esp-hal` 1.1 to 1.3 (`>=1.1.0, <1.4`), not only 1.1. The startup code of `esp-hal` 1.1 does not link with Rust 1.99 and later, so a project on a current toolchain needs `esp-hal` 1.3. No code change: this crate builds unchanged against `esp-hal` 1.2 and 1.3, in blocking and async mode. The minimum supported Rust version stays 1.88, with `esp-hal` 1.1.
+
 ## [0.3.0] - 2026-11-11
 
 ### Notes

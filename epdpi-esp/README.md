@@ -7,8 +7,8 @@ They exist because the 16-gray waveforms are built for M5GFX's row data phase of
 | Bus | Row data phase | Needs |
 | :--- | :--- | :--- |
 | `fast_bus::Esp32s3Bus` | about 62 us | no feature, writes the S3 GPIO registers |
-| `lcd_bus::LcdBus` | about 22 us measured | `esp32s3` feature, `esp-hal` 1.1 |
-| `shift_reg_bus::ShiftRegBus` | set by the row time, 22 us by default | `esp32s3` feature, `esp-hal` 1.1 |
+| `lcd_bus::LcdBus` | about 22 us measured | `esp32s3` feature, `esp-hal` 1.1 to 1.3 |
+| `shift_reg_bus::ShiftRegBus` | set by the row time, 22 us by default | `esp32s3` feature, `esp-hal` 1.1 to 1.3 |
 
 The 6.5 us that `LcdBus` takes over the computed 15.5 us is the `send()` setup, which was not
 isolated. A whole `LcdBus` row takes about 117 us (computed, not measured here), against about
@@ -35,12 +35,13 @@ epdpi = "0.3"
 epdpi-esp = { version = "0.3", features = ["esp32s3"] }
 ```
 
-`epdpi-esp` depends on `esp-hal` 1.1 (with its `unstable` feature). Cargo allows one copy of
+`epdpi-esp` depends on `esp-hal` 1.1 to 1.3 (with its `unstable` feature). Cargo allows one copy of
 `esp-hal`, so your project must use a compatible version.
 
 `esp-hal` types are part of the public API (`Output`, `I8080`, the DMA types), so a new major
 version of `esp-hal` needs a new version of `epdpi-esp` that is not compatible with this one. The
-dependency is written `~1.1.0` for that reason: `epdpi-esp` 0.1 works with `esp-hal` 1.1.x only.
+dependency is written `>=1.1.0, <1.4` for that reason: it allows only the minor versions of
+`esp-hal` that `epdpi-esp` is checked against, as its `unstable` API can change in a minor version.
 
 ## Async
 
